@@ -2,22 +2,22 @@
 # Simple installer script for Raspberry Pi OS (run on the Pi as a sudo-capable user)
 set -euo pipefail
 
-INSTALL_DIR=/home/pi/door_module
+INSTALL_DIR=/home/poweralley/door_module
 SERVICE_NAME=door_module.service
 ENV_DIR=/etc/door_module
 ENV_FILE=${ENV_DIR}/door_module.env
 
 echo "Creating install directory ${INSTALL_DIR}"
 sudo mkdir -p ${INSTALL_DIR}
-sudo chown pi:pi ${INSTALL_DIR}
+sudo chown poweralley:poweralley ${INSTALL_DIR}
 
 echo "Copying files"
 sudo cp -r . ${INSTALL_DIR}/
 
 echo "Creating Python venv and installing requirements"
-sudo -u pi python3 -m venv ${INSTALL_DIR}/.venv
-sudo -u pi ${INSTALL_DIR}/.venv/bin/pip install --upgrade pip
-sudo -u pi ${INSTALL_DIR}/.venv/bin/pip install -r ${INSTALL_DIR}/requirements.txt
+sudo -u poweralley python3 -m venv ${INSTALL_DIR}/.venv
+sudo -u poweralley ${INSTALL_DIR}/.venv/bin/pip install --upgrade pip
+sudo -u poweralley ${INSTALL_DIR}/.venv/bin/pip install -r ${INSTALL_DIR}/requirements.txt
 
 echo "Installing systemd service"
 sudo mkdir -p ${ENV_DIR}
