@@ -1,0 +1,17 @@
+[Unit]
+Description=GateWise Door Module (RFID reader)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/door_module
+EnvironmentFile=/etc/door_module/door_module.env
+# Fallback defaults if EnvironmentFile is not present
+Environment=DOOR_HOST=127.0.0.1 DOOR_PORT=5006 DOOR_ID=front-door
+ExecStart=/usr/bin/python3 /home/pi/door_module/door_module.py --door-id front-door
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target
